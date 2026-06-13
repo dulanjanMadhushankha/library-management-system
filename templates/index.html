@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+{% block title %}LibraryOS — Welcome{% endblock %}
+
+{% block content %}
+<div class="hero">
+  <div class="hero-text">
+    <div class="hero-tag">Digital Library System</div>
+    <h1 class="hero-title">Manage Books.<br>Track Loans.<br>Stay Organised.</h1>
+    <p class="hero-sub">A clean, fast library management system for administrators and readers alike.</p>
+    <div class="hero-actions">
+      <a href="/register" class="btn btn-primary">Get Started</a>
+      <a href="/login"    class="btn btn-ghost">Sign In</a>
+    </div>
+  </div>
+  <div class="hero-graphic">
+    <div class="book-stack">
+      <div class="book b1"></div>
+      <div class="book b2"></div>
+      <div class="book b3"></div>
+      <div class="book b4"></div>
+      <div class="book b5"></div>
+    </div>
+  </div>
+</div>
+{% endblock %}

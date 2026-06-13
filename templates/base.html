@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{% block title %}LibraryOS{% endblock %}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+</head>
+<body>
+
+{% if session.get('user_id') %}
+<nav class="navbar">
+  <a href="/dashboard" class="nav-brand">📚 LibraryOS</a>
+  <div class="nav-links">
+    <a href="/dashboard" {% if request.path == '/dashboard' %}class="active"{% endif %}>Dashboard</a>
+    <a href="/books"    {% if request.path == '/books'     %}class="active"{% endif %}>Books</a>
+    <a href="/borrow"   {% if request.path == '/borrow'    %}class="active"{% endif %}>Borrow</a>
+    <a href="/my_borrows" {% if request.path == '/my_borrows' %}class="active"{% endif %}>My Loans</a>
+    {% if session.get('role') == 'admin' %}
+    <a href="/admin" {% if request.path == '/admin' %}class="active"{% endif %}>Admin</a>
+    {% endif %}
+  </div>
+  <div class="nav-user">
+    <span class="badge {% if session.get('role') == 'admin' %}badge-admin{% endif %}">
+      {{ session.get('role', 'user') }}
+    </span>
+    <span class="nav-username">{{ session.get('username') }}</span>
+    <a href="/logout" class="btn-logout">Logout</a>
+  </div>
+</nav>
+{% endif %}
+
+<main class="main-content">
+
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+      <div class="flash-container">
+        {% for category, message in messages %}
+          <div class="flash flash-{{ category }}">{{ message }}</div>
+        {% endfor %}
+      </div>
+    {% endif %}
+  {% endwith %}
+
+  {% block content %}{% endblock %}
+
+</main>
+
+</body>
+</html>

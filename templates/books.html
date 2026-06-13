@@ -1,0 +1,93 @@
+{% extends 'base.html' %}
+{% block title %}Books — LibraryOS{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <div>
+    <h1>Book Catalogue</h1>
+    <p>Browse all available books</p>
+  </div>
+  {% if session.get('role') == 'admin' %}
+  <button class="btn btn-primary" onclick="toggleForm()">+ Add Book</button>
+  {% endif %}
+</div>
+
+{% if session.get('role') == 'admin' %}
+<div class="collapsible" id="add-form">
+  <div class="card">
+    <h3>Add New Book</h3>
+    <form method="POST" action="/add_book" class="inline-form">
+      <div class="field">
+        <label>Title</label>
+        <input type="text" name="title" placeholder="Book title" required />
+      </div>
+      <div class="field">
+        <label>Author</label>
+        <input type="text" name="author" placeholder="Author name" required />
+      </div>
+      <div class="field">
+        <label>Quantity</label>
+        <input type="number" name="quantity" placeholder="1" min="1" required />
+      </div>
+      <button type="submit" class="btn btn-primary">Add Book</button>
+    </form>
+  </div>
+</div>
+{% endif %}
+
+<form method="GET" action="/books" class="search-bar">
+  <input type="text" name="q" value="{{ query }}" placeholder="Search by title or author…" />
+  <button type="submit" class="btn btn-primary">Search</button>
+  {% if query %}<a href="/books" class="btn btn-ghost">Clear</a>{% endif %}
+</form>
+
+{% if books %}
+<div class="table-wrap">
+  <table class="table">
+    <thead>
+      <tr>
+        <th>#</th>
+        <th>Title</th>
+        <th>Author</th>
+        <th>Available</th>
+        {% if session.get('role') == 'admin' %}<th>Actions</th>{% endif %}
+      </tr>
+    </thead>
+    <tbody>
+      {% for book in books %}
+      <tr>
+        <td>{{ loop.index }}</td>
+        <td><strong>{{ book.title }}</strong></td>
+        <td>{{ book.author }}</td>
+        <td>
+          <span class="qty {% if book.quantity == 0 %}qty-out{% endif %}">
+            {{ book.quantity }}
+          </span>
+        </td>
+        {% if session.get('role') == 'admin' %}
+        <td class="actions">
+          <a href="/edit_book/{{ book.id }}" class="btn btn-sm btn-ghost">Edit</a>
+          <form method="POST" action="/delete_book/{{ book.id }}" style="display:inline"
+                onsubmit="return confirm('Delete this book?')">
+            <button class="btn btn-sm btn-danger">Delete</button>
+          </form>
+        </td>
+        {% endif %}
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% else %}
+<div class="empty">
+  {% if query %}No books match "{{ query }}".{% else %}No books in the catalogue yet.{% endif %}
+</div>
+{% endif %}
+
+<script>
+function toggleForm(){
+  const f = document.getElementById('add-form');
+  f.classList.toggle('open');
+}
+</script>
+{% endblock %}

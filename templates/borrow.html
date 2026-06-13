@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+{% block title %}Borrow a Book — LibraryOS{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <div>
+    <h1>Borrow a Book</h1>
+    <p>Select an available book to borrow</p>
+  </div>
+  <a href="/my_borrows" class="btn btn-ghost">My Loans →</a>
+</div>
+
+{% if books %}
+<div class="book-grid">
+  {% for book in books %}
+  <div class="book-card">
+    <div class="book-card-icon">📗</div>
+    <div class="book-card-info">
+      <h3>{{ book.title }}</h3>
+      <p>{{ book.author }}</p>
+      <span class="qty">{{ book.quantity }} available</span>
+    </div>
+    <form method="POST" action="/borrow">
+      <input type="hidden" name="book_id" value="{{ book.id }}" />
+      <button type="submit" class="btn btn-primary btn-sm">Borrow</button>
+    </form>
+  </div>
+  {% endfor %}
+</div>
+{% else %}
+<div class="empty">No books are available for borrowing right now.</div>
+{% endif %}
+{% endblock %}

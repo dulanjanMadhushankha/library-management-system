@@ -1,0 +1,94 @@
+{% extends 'base.html' %}
+{% block title %}Admin — LibraryOS{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <div>
+    <h1>⚙️ Admin Panel</h1>
+    <p>Manage users and borrow records</p>
+  </div>
+</div>
+
+<!-- Users -->
+<div class="section-header">
+  <h2>All Users</h2>
+</div>
+
+<div class="table-wrap">
+  <table class="table">
+    <thead>
+      <tr>
+        <th>#</th>
+        <th>Username</th>
+        <th>Role</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for user in users %}
+      <tr>
+        <td>{{ user.id }}</td>
+        <td>{{ user.username }}</td>
+        <td>
+          <span class="badge {% if user.role == 'admin' %}badge-admin{% endif %}">
+            {{ user.role }}
+          </span>
+        </td>
+        <td>
+          {% if user.id != session.get('user_id') %}
+          <form method="POST" action="/delete_user/{{ user.id }}"
+                onsubmit="return confirm('Delete user {{ user.username }}?')">
+            <button class="btn btn-sm btn-danger">Delete</button>
+          </form>
+          {% else %}
+          <span class="text-muted">You</span>
+          {% endif %}
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+
+<!-- All Borrows -->
+<div class="section-header" style="margin-top:2.5rem">
+  <h2>All Borrow Records</h2>
+</div>
+
+{% if borrows %}
+<div class="table-wrap">
+  <table class="table">
+    <thead>
+      <tr>
+        <th>#</th>
+        <th>User</th>
+        <th>Book</th>
+        <th>Status</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for borrow, user, book in borrows %}
+      <tr>
+        <td>{{ loop.index }}</td>
+        <td>{{ user.username }}</td>
+        <td>{{ book.title }}</td>
+        <td><span class="status status-{{ borrow.status }}">{{ borrow.status }}</span></td>
+        <td>
+          {% if borrow.status == 'borrowed' %}
+          <form method="POST" action="/return_book/{{ borrow.id }}">
+            <button class="btn btn-sm btn-accent">Mark Returned</button>
+          </form>
+          {% else %}
+          —
+          {% endif %}
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% else %}
+<div class="empty">No borrow records yet.</div>
+{% endif %}
+{% endblock %}

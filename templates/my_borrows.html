@@ -1,0 +1,49 @@
+{% extends 'base.html' %}
+{% block title %}My Loans — LibraryOS{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <div>
+    <h1>My Loans</h1>
+    <p>Books you have borrowed</p>
+  </div>
+  <a href="/borrow" class="btn btn-primary">+ Borrow More</a>
+</div>
+
+{% if records %}
+<div class="table-wrap">
+  <table class="table">
+    <thead>
+      <tr>
+        <th>#</th>
+        <th>Book</th>
+        <th>Author</th>
+        <th>Status</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for borrow, book in records %}
+      <tr>
+        <td>{{ loop.index }}</td>
+        <td><strong>{{ book.title }}</strong></td>
+        <td>{{ book.author }}</td>
+        <td><span class="status status-{{ borrow.status }}">{{ borrow.status }}</span></td>
+        <td>
+          {% if borrow.status == 'borrowed' %}
+          <form method="POST" action="/return_book/{{ borrow.id }}">
+            <button class="btn btn-sm btn-accent">Return</button>
+          </form>
+          {% else %}
+          <span class="text-muted">Returned</span>
+          {% endif %}
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% else %}
+<div class="empty">You haven't borrowed any books yet. <a href="/borrow">Browse available books →</a></div>
+{% endif %}
+{% endblock %}

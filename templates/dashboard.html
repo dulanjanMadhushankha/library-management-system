@@ -1,0 +1,67 @@
+{% extends 'base.html' %}
+{% block title %}Dashboard — LibraryOS{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <div>
+    <h1>Dashboard</h1>
+    <p>Hello, <strong>{{ session.get('username') }}</strong> 👋</p>
+  </div>
+</div>
+
+<div class="stats-grid">
+  <div class="stat-card">
+    <div class="stat-icon">📖</div>
+    <div class="stat-value">{{ total_books }}</div>
+    <div class="stat-label">Total Books</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-icon">👥</div>
+    <div class="stat-value">{{ total_users }}</div>
+    <div class="stat-label">Registered Users</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-icon">🔖</div>
+    <div class="stat-value">{{ active_borrows }}</div>
+    <div class="stat-label">Active Loans</div>
+  </div>
+</div>
+
+<div class="section-header">
+  <h2>Recent Activity</h2>
+</div>
+
+{% if recent_borrows %}
+<div class="table-wrap">
+  <table class="table">
+    <thead>
+      <tr>
+        <th>User</th>
+        <th>Book</th>
+        <th>Status</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for borrow, user, book in recent_borrows %}
+      <tr>
+        <td>{{ user.username }}</td>
+        <td>{{ book.title }}</td>
+        <td><span class="status status-{{ borrow.status }}">{{ borrow.status }}</span></td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% else %}
+<div class="empty">No activity yet.</div>
+{% endif %}
+
+<div class="quick-links">
+  <a href="/books"  class="quick-card">📚 Browse Books</a>
+  <a href="/borrow" class="quick-card">🔖 Borrow a Book</a>
+  <a href="/my_borrows" class="quick-card">📋 My Loans</a>
+  {% if session.get('role') == 'admin' %}
+  <a href="/admin"  class="quick-card">⚙️ Admin Panel</a>
+  {% endif %}
+</div>
+{% endblock %}

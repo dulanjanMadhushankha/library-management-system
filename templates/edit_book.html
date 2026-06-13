@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+{% block title %}Edit Book — LibraryOS{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <div>
+    <h1>Edit Book</h1>
+    <p>Update book details below</p>
+  </div>
+  <a href="/books" class="btn btn-ghost">← Back</a>
+</div>
+
+<div class="card card-sm">
+  <form method="POST" action="/edit_book/{{ book.id }}">
+    <div class="field">
+      <label>Title</label>
+      <input type="text" name="title" value="{{ book.title }}" required />
+    </div>
+    <div class="field">
+      <label>Author</label>
+      <input type="text" name="author" value="{{ book.author }}" required />
+    </div>
+    <div class="field">
+      <label>Quantity</label>
+      <input type="number" name="quantity" value="{{ book.quantity }}" min="0" required />
+    </div>
+    <button type="submit" class="btn btn-primary">Save Changes</button>
+  </form>
+</div>
+{% endblock %}
